@@ -1,0 +1,2 @@
+:root { color-scheme: light; --bg:#f5f6ef; --paper:#fff; --ink:#1c2921; --muted:#526255; --line:#dce4d8; --green:#205b42; --soft:#e5f1e4; --hero:#173d2e; --warn:#78470a; }
+:root[data-theme=dark] { color-scheme:dark; --bg:#151d18; --paper:#202c24; --ink:#edf5ec; --muted:#b2c4b5; --line:#3b4c40; --green:#a9e3bb; --soft:#283d30; --hero:#163b2b; --warn:#f6ce8d; }

@@ -1,0 +1,72 @@
+.market-page { display:grid; gap:clamp(.85rem,2.5vw,1.5rem); }
+.market-heading h1 { display:flex; align-items:center; gap:.65rem; font-size:clamp(2.1rem,5vw,4rem); line-height:1.08; letter-spacing:-.05em; }
+:lang(hi) .market-heading h1 { letter-spacing:normal; }
+.market-heading h1 span { display:grid; place-items:center; width:49px; height:49px; flex:none; border-radius:15px; background:#e3efcb; color:#1b3421; }
+.market-views,.market-category-list { display:flex; flex-wrap:wrap; gap:.3rem; }
+.market-views { width:fit-content; padding:.25rem; border:1px solid var(--line); border-radius:13px; background:var(--paper); }
+.market-views .button,.market-category-list .button { min-height:44px; padding:.35rem .6rem; font-size:.85rem; }
+.market-views .button { border-color:transparent; }
+.market-views .button[aria-pressed=true],.market-category-list .button[aria-pressed=true] { background:var(--soft); color:var(--green); }
+.market-views .icon,.market-category-list .icon { width:17px; height:17px; }
+.market-count { display:grid; place-items:center; min-width:21px; height:21px; border-radius:50px; padding-inline:.25rem; background:var(--green); color:var(--paper); font-size:.7rem; }
+.market-catalog { display:grid; gap:.7rem; }
+.market-catalog-heading,.market-order-header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.55rem; }
+.market-catalog-heading h2,.market-sheet h2,.market-orders > h2,.market-empty h2 { font-size:1.25rem; }
+.market-catalog-heading p,.market-pack,.market-checkout-form p,.market-order-header p { color:var(--muted); font-size:.85rem; }
+.market-search { display:flex; align-items:center; width:min(100%,20rem); padding-inline:.65rem .25rem; background:var(--paper); border:1px solid var(--line); border-radius:12px; }
+.market-search .icon { color:var(--green); width:17px; }
+.market-search input { width:100%; border:0; min-height:44px; background:transparent; }
+.market-product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr)); gap:.75rem; }
+.market-product,.market-sheet,.market-empty { border:1px solid var(--line); border-radius:17px; background:var(--paper); }
+.market-product { display:flex; flex-direction:column; min-width:0; overflow:hidden; }
+.market-product-art { display:grid; place-items:center; background:#e7efda; color:#436342; min-height:85px; }
+.market-product-art[data-kind=sprinklers],.market-line-icon[data-kind=sprinklers] { background:#dbece8; color:#285a54; }
+.market-product-art[data-kind=dosing],.market-line-icon[data-kind=dosing] { background:#eee8d8; color:#66522b; }
+.market-product-art .icon { width:38px; height:38px; stroke-width:1.35; }
+.market-product-art :is(.crop-illustration,.market-equipment-illustration) { width:60px; height:60px; }
+.market-product-body { display:flex; flex-direction:column; flex:1; min-width:0; padding:.8rem; gap:.25rem; }
+.market-product-category { color:var(--green); font-weight:650; font-size:.76rem; }
+.market-product h3,.market-order-header h3 { margin:0; line-height:1.25; overflow-wrap:anywhere; }
+.market-product h3 { font-size:1.02rem; }
+.market-pack { margin-bottom:.45rem; overflow-wrap:anywhere; }
+.market-product-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.35rem; border-top:1px solid var(--line); padding-top:.55rem; margin-top:auto; }
+.market-product-footer strong { font-size:1.16rem; }
+.market-product-footer .button { min-height:44px; padding-inline:.5rem; font-size:.8rem; background:var(--soft); color:var(--green); }
+.market-product-footer .icon { width:17px; }
+.market-empty,.market-sheet { padding:clamp(.85rem,2.6vw,1.45rem); }
+.market-empty { display:flex; align-items:center; flex-wrap:wrap; gap:.8rem; }
+.market-empty .icon { color:var(--green); }
+.market-cart-layout { display:grid; align-items:start; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:.75rem; }
+.market-cart-lines,.market-order-items { list-style:none; padding:0; margin:.65rem 0 0; }
+.market-cart-lines li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.42rem .55rem; align-items:center; border-top:1px solid var(--line); padding:.7rem 0; }
+.market-cart-lines li small { display:block; color:var(--muted); overflow-wrap:anywhere; }
+.market-line-icon { display:grid; place-items:center; width:34px; height:34px; border-radius:8px; background:var(--soft); color:var(--green); }
+.market-line-icon .icon { width:17px; }
+.market-line-icon :is(.crop-illustration,.market-equipment-illustration) { width:26px; height:26px; }
+.market-qty { grid-column:2; display:flex; align-items:center; gap:.35rem; }
+.market-qty .button { min-width:44px; min-height:44px; padding:0; }
+.market-qty .icon { width:16px; }
+.market-line-total { grid-column:3; grid-row:auto; justify-self:end; }
+.market-totals { border-radius:12px; padding:.65rem .8rem; margin:.6rem 0 .9rem; background:var(--soft); }
+.market-totals > div,.market-order-items li { display:flex; justify-content:space-between; gap:.5rem; padding:.25rem 0; }
+.market-totals dd { margin:0; font-weight:650; white-space:nowrap; }
+.market-totals > div:last-child { margin-top:.35rem; padding-top:.45rem; border-top:1px solid var(--line); font-weight:700; }
+.market-checkout-form { display:grid; gap:.7rem; }
+.market-checkout-form label { font-size:.88rem; min-width:0; }
+.market-checkout-form .button { white-space:normal; }
+.market-feedback { color:var(--warn); }
+.market-orders { display:grid; gap:.65rem; }
+.market-order-header h3 { font-size:1.05rem; }
+.market-order-items { border-top:1px solid var(--line); }
+.market-order-items li { padding-top:.5rem; font-size:.87rem; overflow-wrap:anywhere; }
+@media(max-width:900px) { .market-cart-layout { grid-template-columns:1fr; } }
+@media(max-width:620px) {
+  .market-heading h1 span { width:40px; height:40px; }
+  .market-search { width:100%; }
+  .market-product { flex-direction:row; }
+  .market-product-art { flex:0 0 57px; min-height:0; }
+  .market-product-art .icon { width:26px; height:26px; }
+  .market-product-art :is(.crop-illustration,.market-equipment-illustration) { width:38px; height:38px; }
+  .market-product-body { padding:.65rem; }
+  .market-category-list .button { padding-inline:.5rem; }
+}

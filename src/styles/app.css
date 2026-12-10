@@ -1,0 +1,20 @@
+@layer tokens, base, shell, components, dashboard, soil, agri, weather, crops, history, rover, irrigation, market, transport, settings, header, responsive, typography;
+@import "./tokens.css" layer(tokens);
+@import "./base.css" layer(base);
+@import "./shell.css" layer(shell);
+@import "./components.css" layer(components);
+@import "../features/dashboard/dashboard.css" layer(dashboard);
+@import "../features/soil/soil.css" layer(soil);
+@import "../features/agri/agri.css" layer(agri);
+@import "../features/agri/agri-voice.css" layer(agri);
+@import "../features/weather/weather.css" layer(weather);
+@import "../features/crops/crops.css" layer(crops);
+@import "../features/history/history.css" layer(history);
+@import "../features/irrigation/irrigation.css" layer(irrigation);
+@import "../features/market/market.css" layer(market);
+@import "../features/transport/transport.css" layer(transport);
+@import "./header.css" layer(header);
+@import "./responsive.css" layer(responsive);
+@layer typography {
+  html:lang(hi,mr,mwr,te,kn,bn,ta,gu) :is(h1,h2,h3) { line-height:1.3; letter-spacing:normal; }
+}

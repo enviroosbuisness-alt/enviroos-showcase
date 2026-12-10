@@ -1,0 +1,18 @@
+*,*::before,*::after { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.5 system-ui,sans-serif; }
+:lang(en,it,de,fr) { --script-font:system-ui; }
+:lang(hi,mr,mwr) { --script-font:"Noto Sans Devanagari Variable"; }
+:lang(te) { --script-font:"Noto Sans Telugu Variable"; }
+:lang(kn) { --script-font:"Noto Sans Kannada Variable"; }
+:lang(bn) { --script-font:"Noto Sans Bengali Variable"; }
+:lang(ta) { --script-font:"Noto Sans Tamil Variable"; }
+:lang(gu) { --script-font:"Noto Sans Gujarati Variable"; }
+html:lang(hi,mr,mwr,te,kn,bn,ta,gu) body { font-family:var(--script-font),system-ui,sans-serif; line-height:1.6; }
+a { color:inherit; text-decoration:none; }
+h1,h2,p { margin:0; }
+:focus-visible { outline:3px solid #49a979; outline-offset:3px; }
+button,input,select,textarea { font:inherit; }
+input,select { min-height:48px; border:1px solid var(--line); border-radius:10px; padding:.55rem .75rem; color:var(--ink); background:var(--paper); min-width:0; }
+button:disabled,input:disabled { opacity:.55; }
+.icon { font-size:22px; flex:none; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }

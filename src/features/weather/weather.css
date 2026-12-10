@@ -1,0 +1,52 @@
+.weather-page { display:grid; gap:clamp(1rem,3vw,1.9rem); }
+.weather-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:.6rem 1rem; }
+.weather-heading h1 { font-size:clamp(2.2rem,5vw,4rem); line-height:1.08; letter-spacing:-.05em; }
+:lang(hi) .weather-heading h1 { letter-spacing:normal; }
+.weather-heading p { display:flex; align-items:center; gap:.4rem; margin-top:.45rem; color:var(--muted); }
+.weather-heading p .icon { width:17px; height:17px; }
+.weather-heading .button { min-height:44px; }
+.weather-today { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:.85rem; }
+.weather-outlook,.weather-rain { border-radius:21px; padding:clamp(1rem,3vw,1.8rem); }
+.weather-outlook { color:#f0f8f7; background:linear-gradient(130deg,#1b3d3c,#245366); }
+.weather-day-label { color:#d9ebe9; font-size:.9rem; }
+.weather-outlook h2,.weather-rain h2 { display:flex; align-items:center; gap:.55rem; margin-top:.5rem; line-height:1.2; }
+.weather-outlook h2 { font-size:clamp(1.45rem,3.2vw,2.25rem); }
+.weather-outlook h2 .icon { width:clamp(30px,5vw,52px); height:clamp(30px,5vw,52px); color:#d8efb7; }
+.weather-temperatures { display:flex; gap:clamp(1.25rem,5vw,3.25rem); margin:1.15rem 0 0; }
+.weather-temperatures dt { color:#d9ebe9; font-size:.82rem; }
+.weather-temperatures dd { margin:0; font-size:clamp(1.7rem,4.5vw,2.6rem); line-height:1.1; font-weight:700; font-variant-numeric:tabular-nums; }
+.weather-rain { background:var(--paper); border:1px solid var(--line); }
+.weather-rain h2 { font-size:1rem; margin:0; }
+.weather-rain h2 .icon,.weather-day-rain .icon { color:var(--green); }
+.weather-rain p:not(.weather-rain-value) { color:var(--muted); font-size:.85rem; margin-top:.65rem; }
+.weather-rain .weather-rain-value { font-size:clamp(2rem,5vw,3.35rem); font-weight:700; line-height:1.1; margin:.5rem 0; font-variant-numeric:tabular-nums; }
+.weather-rain meter { appearance:none; width:100%; height:8px; border:0; border-radius:9px; background:var(--soft); }
+.weather-rain meter::-webkit-meter-bar { border:0; border-radius:9px; background:var(--soft); }
+.weather-rain meter::-webkit-meter-optimum-value { border-radius:9px; background:var(--green); }
+.weather-rain meter::-moz-meter-bar { border-radius:9px; background:var(--green); }
+.weather-section-title { font-size:1.25rem; margin-bottom:.65rem; }
+.weather-days { list-style:none; margin:0; padding:0 .9rem; border:1px solid var(--line); background:var(--paper); border-radius:17px; }
+.weather-days li { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:clamp(.55rem,3vw,1.8rem); align-items:center; min-height:62px; padding:.5rem 0; }
+.weather-days li + li { border-top:1px solid var(--line); }
+.weather-day-name,.weather-day-rain { display:flex; align-items:center; gap:.45rem; min-width:0; }
+.weather-day-name > .icon { color:var(--green); }
+.weather-day-name small { display:block; color:var(--muted); overflow-wrap:anywhere; }
+.weather-day-temp { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.weather-day-temp span { color:var(--muted); }
+.weather-day-rain { font-size:.9rem; font-variant-numeric:tabular-nums; min-width:3.2em; }
+.weather-day-rain .icon { width:14px; }
+.weather-source { color:var(--muted); font-size:.78rem; }
+.weather-source a { text-decoration:underline; }
+.weather-notice { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; padding:clamp(.9rem,3vw,1.5rem); background:var(--paper); border:1px solid var(--line); border-radius:18px; }
+.weather-notice-icon { display:grid; place-items:center; flex:none; width:42px; height:42px; border-radius:11px; background:var(--soft); color:var(--green); }
+.weather-notice h2 { font-size:1.12rem; }
+.weather-notice p { color:var(--muted); }
+.weather-pin form { display:flex; flex-wrap:wrap; align-items:end; gap:.5rem; flex-basis:100%; }
+.weather-pin input { width:min(100%,13rem); }
+@media(max-width:620px) {
+  .weather-today { grid-template-columns:1fr; }
+  .weather-heading .button { padding-inline:.5rem; font-size:.85rem; }
+  .weather-heading .button .icon { width:16px; }
+  .weather-day-name > .icon { width:17px; }
+  .weather-day-name strong { font-size:.9rem; }
+}

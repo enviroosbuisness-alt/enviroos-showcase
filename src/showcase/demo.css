@@ -1,0 +1,8 @@
+.demo-more {
+  position:fixed; inset:auto 1rem calc(4.6rem + env(safe-area-inset-bottom));
+  z-index:9; padding:.6rem; max-height:65dvh; overflow:auto;
+  border:1px solid var(--line); border-radius:1rem; background:var(--paper);
+  box-shadow:0 12px 30px #0002;
+}
+.demo-more > .button { justify-self:end; }
+@media (min-width:621px) { .demo-more { display:none; } }

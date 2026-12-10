@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore EnviroOS, a farm dashboard for soil readings, weather and crop planning.">
+  <meta name="theme-color" content="#17392b">
+  <title>EnviroOS · Farm dashboard and interactive demo</title>
+  <link rel="icon" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./src/showcase/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#top"><img src="./icons/icon.svg" alt=""> EnviroOS</a>
+    <nav aria-label="Showcase">
+      <a href="#features">What’s inside</a>
+      <a class="action small" href="#demo">Try the demo</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">From field readings<br> to farm decisions.</h1>
+        <p>EnviroOS brings soil readings, local weather, and crop references together so you can plan the next job on your farm.</p>
+        <a class="action" href="#demo">Explore the farm demo <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure>
+        <img src="./demo-preview.png" alt="EnviroOS crop library showing rice moisture, soil pH, and crop illustrations">
+        <figcaption>Crop references in EnviroOS</figcaption>
+      </figure>
+    </section>
+    <section id="features" class="section features" aria-labelledby="features-title">
+      <h2 id="features-title">What you can do</h2>
+      <div class="feature-list">
+        <article><h3>Understand your field</h3><p>Check soil moisture, pH, and nutrients. Compare readings with a crop’s reference ranges and see how they change over time.</p></article>
+        <article><h3>Work with the weather</h3><p>Review rain chances and daily temperatures, then use the irrigation simulator to explore pump settings.</p></article>
+        <article><h3>Plan the next job</h3><p>Ask Agri about sample readings, browse farm supplies, and compare vehicle capacities for a crop pickup.</p></article>
+      </div>
+    </section>
+    <section id="demo" class="section demo" aria-labelledby="demo-title">
+      <div class="demo-intro">
+        <div><h2 id="demo-title">Try a sample farm</h2><p>Choose a screen below or use the app’s own navigation. The demo uses sample data and keeps saved requests in your browser. Use example contact details.</p></div>
+        <a class="secondary" href="./demo.html#home" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="demo-shell">
+        <nav class="demo-shortcuts" aria-label="Demo shortcuts">
+          <a href="./demo.html#home" target="enviroos-demo">Overview</a>
+          <a href="./demo.html#soil" target="enviroos-demo">Soil</a>
+          <a href="./demo.html#weather" target="enviroos-demo">Weather</a>
+          <a href="./demo.html#crops" target="enviroos-demo">Crops</a>
+          <a href="./demo.html#agri" target="enviroos-demo">Agri AI</a>
+        </nav>
+        <iframe src="./demo.html#home" id="enviroos-demo" name="enviroos-demo" title="Interactive EnviroOS farm demo"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-modals"></iframe>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="wordmark" href="#top"><img src="./icons/icon.svg" alt=""> EnviroOS</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

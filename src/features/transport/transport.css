@@ -1,0 +1,52 @@
+.transport-page { display:grid; gap:clamp(.85rem,2.5vw,1.5rem); }
+.transport-heading h1 { display:flex; align-items:center; gap:.65rem; font-size:clamp(2rem,5vw,4rem); line-height:1.08; letter-spacing:-.05em; }
+:lang(hi) .transport-heading h1 { letter-spacing:normal; }
+.transport-heading h1 span { display:grid; place-items:center; width:49px; height:49px; flex:none; border-radius:15px; background:#e3efcb; color:#1b3421; }
+.transport-views { display:flex; flex-wrap:wrap; gap:.25rem; width:fit-content; padding:.25rem; border:1px solid var(--line); border-radius:13px; background:var(--paper); }
+.transport-views .button { border-color:transparent; min-height:44px; padding:.35rem .6rem; font-size:.85rem; }
+.transport-views .button[aria-pressed=true] { background:var(--soft); color:var(--green); }
+.transport-views .icon { width:17px; height:17px; }
+.transport-count { color:var(--paper); background:var(--green); border-radius:25px; padding-inline:.4rem; font-size:.75rem; }
+.transport-plan { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); align-items:start; gap:.85rem; }
+.transport-sheet { min-width:0; padding:clamp(.9rem,2.5vw,1.3rem); border:1px solid var(--line); border-radius:18px; background:var(--paper); }
+.transport-sheet h2 { display:flex; align-items:center; gap:.5rem; font-size:1.13rem; overflow-wrap:anywhere; }
+.transport-sheet h2 .icon,.transport-empty > .icon { color:var(--green); width:18px; height:18px; }
+.transport-fields { margin-top:.8rem; gap:.65rem; }
+.transport-fields label { min-width:0; font-size:.86rem; }
+.transport-fields :is(input,select) { width:100%; }
+.transport-vehicles { display:grid; min-width:0; gap:.4rem; border:0; margin:.8rem 0 0; padding:0; }
+.transport-vehicles legend { padding:0; margin-bottom:.35rem; font-size:.9rem; font-weight:650; }
+.transport-vehicle { display:grid; grid-template-columns:auto auto minmax(0,1fr); align-items:center; gap:.55rem; padding:.55rem; border:1px solid var(--line); border-radius:12px; cursor:pointer; background:var(--bg); }
+.transport-vehicle[data-selected=true] { border-color:var(--green); background:var(--soft); }
+.transport-vehicle input { min-height:0; width:17px; height:17px; margin:0; accent-color:var(--green); }
+.transport-vehicle-tile { display:grid; place-items:center; width:62px; height:37px; flex:none; border-radius:8px; background:#e9f0de; }
+.transport-vehicle-art { width:53px; height:29px; }
+.transport-vehicle-copy { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.1rem .55rem; min-width:0; overflow-wrap:anywhere; }
+.transport-vehicle strong,.transport-vehicle small { display:block; overflow-wrap:anywhere; }
+.transport-vehicle strong { font-size:.88rem; }
+.transport-vehicle small { font-size:.76rem; color:var(--muted); }
+.transport-fit,.transport-over { font-size:.75rem; font-weight:700; }
+.transport-fit { color:var(--green); }
+.transport-error,.transport-over { color:var(--warn); }
+.transport-note { color:var(--muted); font-size:.85rem; }
+.transport-sheet .transport-note,.transport-sheet .transport-error { margin-top:.7rem; }
+.transport-sheet .primary { margin-top:.55rem; white-space:normal; }
+.transport-requests { display:grid; gap:.7rem; }
+.transport-request-heading,.transport-empty { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; }
+.transport-request-heading { justify-content:space-between; }
+.transport-request-heading h2 { flex-wrap:wrap; min-width:0; }
+.transport-request dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; margin:.65rem 0; }
+.transport-request dl > div { padding:.55rem; border-radius:9px; background:var(--bg); }
+.transport-request dt { font-size:.76rem; color:var(--muted); }
+.transport-request dd { margin:0; font-weight:650; overflow-wrap:anywhere; }
+.transport-request-vehicle { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; }
+.transport-request-vehicle .transport-vehicle-tile { width:49px; height:30px; }
+.transport-request-vehicle .transport-vehicle-art { width:43px; height:24px; }
+.transport-request .actions { margin-bottom:0; }
+.transport-request .button { white-space:normal; }
+@media(max-width:900px) { .transport-plan { grid-template-columns:1fr; } }
+@media(max-width:620px) {
+  .transport-heading h1 span { width:40px; height:40px; }
+  .transport-views .button { padding-inline:.45rem; font-size:.78rem; }
+  .transport-request dl { grid-template-columns:1fr; }
+}
