@@ -3,7 +3,7 @@ import { WebSocket, WebSocketServer } from 'ws';
 
 const key = process.env.GEMINI_API_KEY;
 const origin = process.env.SHOWCASE_ORIGIN || 'https://enviroos-showcase.onrender.com';
-const textModel = process.env.GEMINI_TEXT_MODEL || 'gemini-3.1-flash-lite-preview';
+const textModel = process.env.GEMINI_TEXT_MODEL || 'gemini-3.5-flash-lite';
 const liveModel = process.env.GEMINI_LIVE_MODEL || 'gemini-3.1-flash-live-preview';
 const sockets = new WebSocketServer({ noServer: true, maxPayload: 65_536 });
 const counts = new Map();
@@ -74,7 +74,10 @@ const service = createServer(async (req, res) => {
         systemInstruction: { parts: [{ text: 'You are Agri, a farm assistant for an illustrative demo. Never operate hardware. ' + (typeof instruction === 'string' ? instruction.slice(0, 1000) : '') }] },
       }),
     });
-    if (!response.ok) return json(res, 502, { error: 'Agri AI provider unavailable' });
+    if (!response.ok) {
+      console.warn('Gemini text request returned HTTP', response.status);
+      return json(res, 502, { error: 'Agri AI provider unavailable' });
+    }
     json(res, 200, await response.json());
   } catch {
     if (!res.headersSent) json(res, 400, { error: 'Request could not be processed' });
