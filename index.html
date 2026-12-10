@@ -10,10 +10,20 @@
   <link rel="stylesheet" href="./src/showcase/site.css">
 </head>
 <body>
+  <svg class="diagram-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-probe" viewBox="0 0 32 32"><path d="M3 23h26M8 28h16M12 23V5h8v18M12 9h8M12 14h8M12 19h8"/></symbol>
+    <symbol id="icon-board" viewBox="0 0 32 32"><rect x="7" y="7" width="18" height="18" rx="3"/><path d="M12 3v4m8-4v4m-8 18v4m8-4v4M3 12h4m-4 8h4m18-8h4m-4 8h4"/><rect x="12" y="12" width="8" height="8" rx="1"/></symbol>
+    <symbol id="icon-network" viewBox="0 0 32 32"><path d="M3 10a22 22 0 0 1 26 0M7 15a15 15 0 0 1 18 0M11 20a8 8 0 0 1 10 0"/><circle cx="16" cy="25" r="1.5"/></symbol>
+    <symbol id="icon-screen" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="17" rx="2"/><path d="M16 23v5m-6 0h12m-13-11 4-4 4 2 6-5"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 32 32"><rect x="4" y="9" width="24" height="17" rx="3"/><path d="m10 9 2-3h8l2 3"/><circle cx="16" cy="17" r="4"/></symbol>
+    <symbol id="icon-rover" viewBox="0 0 32 32"><rect x="6" y="10" width="20" height="12" rx="3"/><path d="M16 10V5m-2 0h4M6 17H3m26 0h-3m-14-2h.1m7.9 0h.1"/><circle cx="10" cy="24" r="2"/><circle cx="22" cy="24" r="2"/></symbol>
+  </svg>
   <header class="site-header">
     <a class="wordmark" href="#top"><img src="./icons/icon.svg" alt=""> EnviroOS</a>
     <nav aria-label="Showcase">
       <a href="#features">What’s inside</a>
+      <a href="#technology">Technology</a>
+      <a href="#screens">Screenshots</a>
       <a class="action small" href="#demo">Try the demo</a>
     </nav>
   </header>
@@ -35,6 +45,49 @@
         <article><h3>Understand your field</h3><p>Check soil moisture, pH, and nutrients. Compare readings with a crop’s reference ranges and see how they change over time.</p></article>
         <article><h3>Work with the weather</h3><p>Review rain chances and daily temperatures, then use the irrigation simulator to explore pump settings.</p></article>
         <article><h3>Plan the next job</h3><p>Ask Agri about sample readings in chat or by voice, browse supplies, and compare vehicle capacities for a crop pickup.</p></article>
+      </div>
+    </section>
+    <section id="technology" class="section technology" aria-labelledby="technology-title">
+      <h2 id="technology-title">From the field to your screen</h2>
+      <div class="technology-lead">
+        <div><h3>EnviroOS Basic Node</h3><p>The Basic Node is the Wi-Fi-connected field device. It reads its attached sensors and sends measurements to EnviroOS over the internet. The dashboard can display live readings from a main node and a second node when both are configured.</p></div>
+        <p class="technology-note"><strong>What EnviroOS can display</strong>Soil moisture, pH, nitrogen, phosphorus, potassium, temperature, light, and air pressure, depending on the sensors fitted and the readings available.</p>
+      </div>
+      <figure class="system-diagram">
+        <ol class="signal-flow" aria-label="Basic Node reading flow">
+          <li><svg aria-hidden="true"><use href="#icon-probe"/></svg><strong>Field sensors</strong><span>Measure soil and field conditions</span></li>
+          <li><svg aria-hidden="true"><use href="#icon-board"/></svg><strong>Basic Node</strong><span>Collects readings from the probes</span></li>
+          <li><svg aria-hidden="true"><use href="#icon-network"/></svg><strong>Wi-Fi and MQTT</strong><span>Publishes readings over the internet</span></li>
+          <li><svg aria-hidden="true"><use href="#icon-screen"/></svg><strong>EnviroOS</strong><span>Displays readings for the selected node</span></li>
+        </ol>
+        <figcaption>In a live setup, EnviroOS subscribes to updates for the configured node ID. Cloud history can be set up separately with Supabase.</figcaption>
+      </figure>
+      <div class="node-setup"><h3>First-time connection</h3><p>Join the node’s temporary <code>EnviroOS-Basic-Node####</code> network from your phone. Open <strong>Configure WiFi</strong>, select your internet-connected Wi-Fi, and save the password. Then add your node ID in EnviroOS and switch the reading source to <strong>Live device</strong>.</p></div>
+    </section>
+    <section id="rover" class="rover-section" aria-labelledby="rover-title">
+      <div class="section">
+        <div class="rover-intro">
+          <div><h2 id="rover-title">EnviroOS Rover</h2><p>Rover adds a mobile camera and a separate control workspace. With compatible hardware connected, an operator can view the camera feed, hold a direction to steer, manage QR cards, and open the advanced planner for route and waypoint work.</p></div>
+          <figure><a href="./screens/rover.webp"><img src="./screens/rover.webp" width="1003" height="307" loading="lazy" alt="Rover connection screen with an empty token field and Advanced planner link"></a><figcaption>Rover connection screen in the full app.</figcaption></figure>
+        </div>
+        <figure class="system-diagram rover-diagram">
+          <ol class="signal-flow" aria-label="Rover control flow for a supported Pi and serial setup">
+            <li><svg aria-hidden="true"><use href="#icon-screen"/></svg><strong>EnviroOS Rover</strong><span>Operator controls, camera view, and planner</span></li>
+            <li><svg aria-hidden="true"><use href="#icon-board"/></svg><strong>Raspberry Pi</strong><span>Authenticated control API and navigation bridge</span></li>
+            <li><svg aria-hidden="true"><use href="#icon-rover"/></svg><strong>ESP32 controller</strong><span>Receives drive commands over serial</span></li>
+          </ol>
+          <div class="camera-return"><svg aria-hidden="true"><use href="#icon-camera"/></svg><span><strong>Camera feedback</strong> The Pi serves the rover camera and QR tools back to EnviroOS.</span></div>
+          <figcaption>This diagram shows the Pi-backed Rover configuration. The public showcase uses sample farm data and does not connect to rover hardware.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="screens" class="section screenshots" aria-labelledby="screens-title">
+      <h2 id="screens-title">Inside the app</h2>
+      <div class="screen-grid">
+        <figure><a href="./screens/soil.webp"><img src="./screens/soil.webp" alt="Soil screen showing demo moisture, pH and nutrient readings" width="1280" height="850" loading="lazy"></a><figcaption><strong>Soil</strong>Compare readings with the selected crop’s reference ranges.</figcaption></figure>
+        <figure><a href="./screens/history.webp"><img src="./screens/history.webp" alt="History screen showing a moisture trend chart" width="1280" height="900" loading="lazy"></a><figcaption><strong>History</strong>Follow moisture and temperature trends across recorded readings.</figcaption></figure>
+        <figure><a href="./screens/agri-live.webp"><img src="./screens/agri-live.webp" alt="Agri AI Live screen with a waveform and start voice button" width="1280" height="850" loading="lazy"></a><figcaption><strong>Agri AI Live</strong>The voice workspace in the full app.</figcaption></figure>
+        <figure><a href="./screens/transport.webp"><img src="./screens/transport.webp" alt="Transport screen with vehicle illustrations and load-fit indicators" width="1280" height="850" loading="lazy"></a><figcaption><strong>Transport</strong>Compare vehicle capacities before preparing a pickup request.</figcaption></figure>
       </div>
     </section>
     <section id="demo" class="section demo" aria-labelledby="demo-title">
