@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Header } from '../app/Header';
-import { primaryRoutes, readRoute, routes, type Route } from '../app/navigation';
+import { agriLiveHash, primaryRoutes, readRoute, routes, type Route } from '../app/navigation';
 import { Sidebar } from '../app/Sidebar';
 import { readStored, writeStored } from '../app/storage';
 import { isLanguage, translate } from '../app/languages';
@@ -8,6 +8,7 @@ import type { Profile } from '../app/preferences';
 import { Button, Icon } from '../components/ui';
 import { demoReading } from '../domain/readings';
 import { Agri } from '../features/agri/Agri';
+import { agriOrigin } from '../features/agri/service';
 import { Crops } from '../features/crops/Crops';
 import { Dashboard } from '../features/dashboard/Dashboard';
 import { History } from '../features/history/History';
@@ -43,6 +44,8 @@ function demoRoute(): Route {
 export function DemoApp() {
   const [profile, setProfile] = useState(demoProfile);
   const [route, setRoute] = useState(demoRoute);
+  const [live, setLive] = useState(() => location.hash === agriLiveHash);
+  const [agriReady, setAgriReady] = useState(false);
   const [menu, setMenu] = useState(false);
   const t = translate(profile.language);
   const status = t('Demo data', 'डेमो डेटा');
@@ -50,6 +53,7 @@ export function DemoApp() {
   useEffect(() => {
     function navigate() {
       setRoute(demoRoute());
+      setLive(location.hash === agriLiveHash);
       setMenu(false);
       window.scrollTo(0, 0);
     }
@@ -61,6 +65,13 @@ export function DemoApp() {
     document.documentElement.dataset.theme = profile.theme;
     writeStored(profileKey, { language: profile.language, theme: profile.theme, crop: profile.crop });
   }, [profile]);
+  useEffect(() => {
+    if (route !== 'agri') return;
+    const controller = new AbortController();
+    void fetch(new URL('/health', agriOrigin), { signal: controller.signal }).then(response => response.json())
+      .then(result => { if (!controller.signal.aborted) setAgriReady(result.ready === true); }).catch(() => {});
+    return () => controller.abort();
+  }, [route]);
 
   return <div className="shell">
     <Sidebar available={demoRoutes} active={route} language={profile.language} />
@@ -75,7 +86,7 @@ export function DemoApp() {
           statusTone="neutral" node="main" onNodeChange={() => {}} />}
         {route === 'history' && <History readings={readings} language={profile.language} device="" cloudStatus="idle" demo />}
         {route === 'weather' && <Weather profile={profile} demo onPinChange={pincode => setProfile(current => ({ ...current, pincode }))} />}
-        {route === 'agri' && <Agri profile={profile} reading={reading} mode="text" demo />}
+        {route === 'agri' && <Agri profile={profile} reading={reading} mode={live && agriReady ? 'live' : 'text'} demo={!agriReady} />}
         {route === 'crops' && <Crops profile={profile} onCropChange={crop => setProfile(current => ({ ...current, crop }))} />}
         {route === 'irrigation' && <Irrigation profile={profile} reading={reading} />}
         {route === 'market' && <Market profile={profile} />}

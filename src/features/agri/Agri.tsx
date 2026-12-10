@@ -13,8 +13,9 @@ import { agriLiveHash } from '../../app/navigation';
 import { Button, Icon, Status } from '../../components/ui';
 import type { Reading } from '../../domain/readings';
 
-const key = import.meta.env.VITE_GEMINI_API_KEY;
-const model = import.meta.env.VITE_GEMINI_TEXT_MODEL || 'gemini-3.1-flash-lite-preview';
+import { agriOrigin, agriTextURL } from './service';
+
+const key = agriOrigin;
 const prompts = [
   ['water_drop', 'How wet is my soil?', 'मेरी मिट्टी में कितनी नमी है?'],
   ['grass', 'What do my readings mean?', 'मेरे खेत की रीडिंग का क्या मतलब है?'],
@@ -23,7 +24,7 @@ const prompts = [
 export function Agri({ profile, reading, mode, demo = false }: { profile: Profile; reading: Reading | null; mode: 'text' | 'live' | null; demo?: boolean }) {
   const t = translate(profile.language);
   const { active, conversations, messages, setMessages, openConversation, newConversation, deleteConversation, saveTitle, saved } = useAgriChats();
-  useChatTitle(active, demo ? undefined : key, model, profile.language, saveTitle);
+  useChatTitle(active, demo ? undefined : key, profile.language, saveTitle);
   const [draft, setDraft] = useState('');
   const [pending, setPending] = useState(false);
   const [live, setLive] = useState(false);
@@ -72,8 +73,8 @@ export function Agri({ profile, reading, mode, demo = false }: { profile: Profil
         return;
       }
       const image = attachment ? await readPhoto(attachment) : null;
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-        signal: request.signal, method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      const response = await fetch(agriTextURL, {
+        signal: request.signal, method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: instruction }] },
           contents: next.slice(-12).map((message, index, list) => ({

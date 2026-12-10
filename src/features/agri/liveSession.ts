@@ -80,13 +80,12 @@ export async function startLiveSession(options: Options) {
   }
 
   try {
-    const endpoint = new URL('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent');
-    endpoint.searchParams.set('key', options.key);
+    const endpoint = new URL('/agri/live', options.key);
+    endpoint.protocol = endpoint.protocol === 'https:' ? 'wss:' : 'ws:';
     socket = new WebSocket(endpoint);
     socket.binaryType = 'arraybuffer';
     const connection = socket;
     connection.onopen = () => connection.send(JSON.stringify({ setup: {
-      model: 'models/' + (import.meta.env.VITE_GEMINI_LIVE_MODEL || 'gemini-3.1-flash-live-preview'),
       generationConfig: {
         responseModalities: ['AUDIO'],
         speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } },

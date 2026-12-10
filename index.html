@@ -34,12 +34,12 @@
       <div class="feature-list">
         <article><h3>Understand your field</h3><p>Check soil moisture, pH, and nutrients. Compare readings with a crop’s reference ranges and see how they change over time.</p></article>
         <article><h3>Work with the weather</h3><p>Review rain chances and daily temperatures, then use the irrigation simulator to explore pump settings.</p></article>
-        <article><h3>Plan the next job</h3><p>Ask Agri about sample readings, browse farm supplies, and compare vehicle capacities for a crop pickup.</p></article>
+        <article><h3>Plan the next job</h3><p>Ask Agri about sample readings in chat or by voice, browse supplies, and compare vehicle capacities for a crop pickup.</p></article>
       </div>
     </section>
     <section id="demo" class="section demo" aria-labelledby="demo-title">
       <div class="demo-intro">
-        <div><h2 id="demo-title">Try a sample farm</h2><p>Choose a screen below or use the app’s own navigation. The demo uses sample data and keeps saved requests in your browser. Use example contact details.</p></div>
+        <div><h2 id="demo-title">Try a sample farm</h2><p>Choose a screen below or use the app’s own navigation. Requests stay in your browser. Agri questions, photos, and live audio are sent to Gemini for a response. Use example details.</p></div>
         <a class="secondary" href="./demo.html#home" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a>
       </div>
       <div class="demo-shell">
@@ -49,12 +49,15 @@
           <a href="./demo.html#weather" target="enviroos-demo">Weather</a>
           <a href="./demo.html#crops" target="enviroos-demo">Crops</a>
           <a href="./demo.html#agri" target="enviroos-demo">Agri AI</a>
+          <a href="./demo.html#agri-live" target="enviroos-demo">Agri AI Live</a>
         </nav>
         <iframe src="./demo.html#home" id="enviroos-demo" name="enviroos-demo" title="Interactive EnviroOS farm demo"
-          sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-modals"></iframe>
+          allow="microphone" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-modals"></iframe>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><a class="wordmark" href="#top"><img src="./icons/icon.svg" alt=""> EnviroOS</a><a href="#top">Back to top ↑</a></footer>
+  <footer class="site-footer"><a class="wordmark" href="#top"><img src="./icons/icon.svg" alt=""> EnviroOS</a>
+    <div class="site-credits"><span>Developed by</span><strong>Reyansh Somani · Reyansh Goyel</strong></div>
+    <a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

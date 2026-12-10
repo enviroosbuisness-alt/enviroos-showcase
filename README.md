@@ -1,6 +1,6 @@
 # EnviroOS showcase
 
-Public product site and interactive demo for the EnviroOS farm dashboard. The demo uses bundled sample weather and sensor readings and a local Agri response. No sign-in, API keys, backend, or live hardware are required.
+Public product site and interactive demo for the EnviroOS farm dashboard. Soil and weather use sample data. Agri AI text, photo questions, and Live voice use Gemini through a separate service.
 
 ## Local development
 
@@ -20,6 +20,6 @@ This uses Render Static Sites, which can be deployed on the free tier subject to
 ## Demo scope
 
 - The workspace includes Overview, Soil, Weather, Crops, History, Agri AI text, Irrigation, Market, and Transport.
-- Sample forecasts and readings are illustrative. Agri AI’s demo provides a local reading summary.
+- Sample forecasts and readings are illustrative. To enable Agri AI, set `GEMINI_API_KEY` on the `enviroos-agri-demo` Render Web Service. Keep it off the Static Site. The service applies per-client and overall limits, and Render may suspend it when idle.
 - The pump is simulated. Market and transport requests remain in browser storage and are never sent to a vendor or carrier.
-- The build ignores local environment files and has no configuration step for a private key.
+- The client build ignores local environment files and never receives the Gemini key.
